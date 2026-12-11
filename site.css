@@ -131,12 +131,12 @@ a:focus-visible {
   color: var(--accent);
 }
 
-.side-nav a[aria-current="page"] {
+.side-nav a:is([aria-current="page"], [aria-current="location"]) {
   color: var(--accent);
   font-weight: 600;
 }
 
-.side-nav a[aria-current="page"]::before {
+.side-nav a:is([aria-current="page"], [aria-current="location"])::before {
   inline-size: 10px;
   block-size: 10px;
   border-color: var(--accent);
@@ -995,6 +995,16 @@ h3 span {
   width: 100%;
   height: auto;
   border: 1px solid #e7e5e2;
+}
+
+.project-demo-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 9px;
+  background: #15151b;
+  object-fit: contain;
 }
 
 .post-figure figcaption {
