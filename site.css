@@ -561,6 +561,67 @@ h3 span {
   color: var(--muted);
 }
 
+.project-card-with-actions .project-card-body,
+.project-card-with-actions .project-card-footer {
+  position: static;
+}
+
+.project-card-with-actions .project-card-footer {
+  align-items: center;
+}
+
+.project-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-card-action {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  padding: 6px 11px;
+  border: 1px solid #dedbe8;
+  border-radius: 7px;
+  color: var(--ink);
+  background: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.project-card-action:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.project-card-action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.project-card-action-demo {
+  border-color: #ddd7ff;
+  color: var(--accent);
+  background: #f3f0ff;
+}
+
+/* Extend the demo link across the card while keeping the GitHub link above it. */
+.project-card-action-demo::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+}
+
+.project-card-action-repo {
+  position: relative;
+  z-index: 2;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .project-card-linkable:hover {
     border-color: #d4d0ca;
@@ -1196,7 +1257,8 @@ h3 span {
     padding: 19px 18px 18px;
   }
 
-  .project-card-footer {
+  .project-card-footer,
+  .project-card-with-actions .project-card-footer {
     align-items: flex-start;
     flex-direction: column;
   }
