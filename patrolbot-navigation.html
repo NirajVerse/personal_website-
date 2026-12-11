@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <title>How PatrolBot reroutes around blocked roads</title>
+    <meta name="description" content="How a TurtleBot3 uses LiDAR, wheel odometry, and Dijkstra's algorithm to reroute during an indoor inspection patrol." />
+    <link rel="canonical" href="https://guptaniraj.com.np/patrolbot-navigation.html" />
+    <meta property="og:title" content="How PatrolBot reroutes around blocked roads" />
+    <meta property="og:description" content="What changed between Gazebo and the lab when a TurtleBot3 had to recover from a blocked route." />
+    <meta property="og:url" content="https://guptaniraj.com.np/patrolbot-navigation.html" />
+    <meta property="og:type" content="article" />
+    <meta property="article:published_time" content="2026-12-10" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="site-layout">
+      <nav class="side-nav" aria-label="Primary navigation">
+        <ul>
+          <li>
+            <a href="index.html">
+              <span>Home</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m3 10 9-7 9 7"></path>
+                <path d="M5.5 9.5v10h13v-10"></path>
+                <path d="M9.5 19.5v-6h5v6"></path>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="projects.html">
+              <span>Projects</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M3.5 7.5h6l1.5 2h9.5v8.75A1.75 1.75 0 0 1 18.75 20h-15A1.75 1.75 0 0 1 2 18.25v-9A1.75 1.75 0 0 1 3.5 7.5Z"></path>
+                <path d="M2 11.5h20"></path>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="posts.html" aria-current="location">
+              <span>Posts</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M6 3.5h9l3 3v14H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"></path>
+                <path d="M15 3.5v3h3"></path>
+                <path d="M8 11h8"></path>
+                <path d="M8 15h8"></path>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <main class="wrap" id="main-content">
+        <article class="post">
+          <p class="post-back"><a href="posts.html">Back to Writing</a></p>
+          <header class="post-header">
+            <p class="post-kicker">Robotics · Autonomous navigation</p>
+            <h1>How PatrolBot reroutes around blocked roads</h1>
+            <p class="post-meta"><time datetime="2026-12-10">Dec 2026</time> · 2 min read</p>
+            <p class="post-dek">We built a TurtleBot3 patrol that uses LiDAR and wheel odometry to visit three indoor inspection stations and find another route when a road is blocked.</p>
+          </header>
+
+          <div class="post-body">
+            <h2>Plan the patrol as a graph</h2>
+            <p>We modeled the floor plan as a graph with ten nodes and eleven roads. The nodes mark the start, intersections, and stations P1 through P3. Dijkstra's algorithm uses the nominal road lengths to choose a path to the next station. On each segment, the ROS 2 controller uses wheel odometry to estimate how far the robot is from the centerline and steer back toward it.</p>
+            <figure class="post-figure">
+              <img src="assets/patrolbot-road-network.png" alt="PatrolBot road network showing the start, intersections A through F, and inspection stations P1 through P3." width="493" height="472" decoding="async" />
+              <figcaption>The road graph used for planning, with nominal distances before scaling it to the lab floor.</figcaption>
+            </figure>
+
+            <h2>Recover and keep the same destination</h2>
+            <p>When the forward LiDAR scan detects a blockage, the robot stops and excludes that road from future routes during the patrol. If it has moved away from the previous intersection, it checks that it has room to turn before returning there. The planner then looks for another route to the same station. In a planner test, blocking A–B produced a detour from A through D, C, and B to reach P2. If the robot cannot recover safely or the station is unreachable, it stops.</p>
+
+            <h2>What changed on hardware</h2>
+            <p>Moving from Gazebo to the lab exposed some practical differences. The physical LiDAR can report zero when it gets no return, so we filtered those readings to avoid false stops. We also stopped motion when sensor data went stale and tuned the turning speed to reduce motor stalls. Tape marked the roads on the floor, while the controller used odometry to follow the mapped paths.</p>
+
+            <h2>What the trials showed</h2>
+            <p>Both recorded Gazebo runs reported three station visits based on odometry. One had a clear route, and the other detoured around a blocked road. Five hardware recordings documented how the robot navigated in the lab under different obstacle layouts. Those trials left exact station arrivals and collision counts unverified.</p>
+            <p><a href="patrolbot.html">Watch the PatrolBot demo</a> · <a href="https://github.com/NirajVerse/autonomous_patrol_robot">View the code on GitHub</a></p>
+          </div>
+        </article>
+        <footer class="site-footer">
+          <address class="footer-contact">
+            <a href="tel:+16623521095">+1 (662) 352-1095</a>
+            <span class="footer-separator" aria-hidden="true">·</span>
+            <span>Starkville, MS</span>
+            <span class="footer-separator" aria-hidden="true">·</span>
+            <a href="mailto:ng739@msstate.edu">ng739@msstate.edu</a>
+          </address>
+          <span class="footer-copyright">© 2026</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

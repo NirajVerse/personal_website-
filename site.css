@@ -609,7 +609,7 @@ h3 span {
   background: #f3f0ff;
 }
 
-/* Extend the demo link across the card while keeping the GitHub link above it. */
+/* Extend the demo link across the card while keeping secondary links above it. */
 .project-card-action-demo::after {
   position: absolute;
   z-index: 1;
@@ -617,7 +617,7 @@ h3 span {
   content: "";
 }
 
-.project-card-action-repo {
+.project-card-action-secondary {
   position: relative;
   z-index: 2;
 }
