@@ -3,6 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-FXSYFFZ5X1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FXSYFFZ5X1');
+    </script>
+
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <title>Taking a road classifier from PyTorch to Hailo-8 · Niraj Gupta</title>
     <meta name="description" content="How Niraj Gupta prepared a ResNet-50 wet/dry-road classifier for INT8 Hailo-8 edge inference." />
